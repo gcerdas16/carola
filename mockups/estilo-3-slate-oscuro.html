@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estilo 3 — Slate Oscuro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: #0F1117; color: #E2E8F0; display: flex; min-height: 100vh; font-size: 14px; }
+
+  /* Sidebar */
+  aside {
+    width: 220px; min-height: 100vh; background: #0A0C12;
+    padding: 32px 16px; display: flex; flex-direction: column; gap: 2px; flex-shrink: 0;
+    border-right: 1px solid #1E2230;
+  }
+  .logo { font-size: 15px; font-weight: 600; color: #fff; margin-bottom: 32px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .logo span { color: #4ECDC4; }
+  .nav-item {
+    padding: 9px 12px; border-radius: 5px; color: #6B7280; cursor: pointer;
+    font-weight: 400; font-size: 13.5px; transition: all 0.12s; display: flex; align-items: center; gap: 9px;
+  }
+  .nav-item:hover { background: #1A1D2A; color: #CBD5E0; }
+  .nav-item.active { background: #1A2E2E; color: #4ECDC4; }
+  .nav-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.5; }
+  .nav-item.active .nav-dot { opacity: 1; }
+  .nav-section { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; color: #374151; text-transform: uppercase; margin: 20px 0 6px 12px; }
+
+  /* Main */
+  main { flex: 1; padding: 40px 48px; }
+  .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+  .page-title { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: #F1F5F9; }
+  .page-subtitle { font-size: 13px; color: #4B5563; margin-top: 2px; }
+  .btn {
+    padding: 8px 18px; border: none; background: #4ECDC4; color: #0A0C12;
+    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600;
+    border-radius: 5px; cursor: pointer;
+  }
+  .btn-outline { background: transparent; border: 1px solid #2D3348; color: #9CA3AF; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+  .stat-card { background: #141720; border-radius: 8px; padding: 20px; border: 1px solid #1E2230; }
+  .stat-label { font-size: 11px; font-weight: 500; color: #4B5563; text-transform: uppercase; letter-spacing: 0.07em; }
+  .stat-value { font-size: 26px; font-weight: 600; margin-top: 8px; color: #F1F5F9; letter-spacing: -0.02em; }
+  .stat-accent { color: #4ECDC4; }
+  .stat-sub { font-size: 12px; color: #374151; margin-top: 4px; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid #1E2230; margin-bottom: 24px; }
+  .tab { padding: 10px 16px; font-size: 13px; color: #4B5563; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tab.active { color: #4ECDC4; border-bottom-color: #4ECDC4; font-weight: 500; }
+
+  /* Table */
+  .table-wrap { background: #141720; border-radius: 8px; border: 1px solid #1E2230; overflow: hidden; }
+  .table-head { padding: 16px 20px; border-bottom: 1px solid #1E2230; display: flex; align-items: center; justify-content: space-between; }
+  .table-head-title { font-size: 14px; font-weight: 500; color: #CBD5E0; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { font-size: 11px; font-weight: 500; color: #374151; text-transform: uppercase; letter-spacing: 0.07em; padding: 12px 20px; text-align: left; border-bottom: 1px solid #1A1D2A; background: #0F1117; }
+  tbody tr { border-bottom: 1px solid #1A1D2A; transition: background 0.1s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #191D28; }
+  tbody td { padding: 14px 20px; color: #CBD5E0; }
+  .tag { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; background: #1A2E2E; color: #4ECDC4; }
+  .tag-food { background: #1E1A2E; color: #A78BFA; }
+  .tag-dessert { background: #2E1A24; color: #F9A8D4; }
+  .margin-hi { color: #4ECDC4; font-weight: 500; }
+  .margin-mid { color: #FCD34D; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="logo">Ca<span>rola</span></div>
+  <span class="nav-section">Principal</span>
+  <div class="nav-item active"><span class="nav-dot"></span>Resumen</div>
+  <div class="nav-item"><span class="nav-dot"></span>Recetas</div>
+  <div class="nav-item"><span class="nav-dot"></span>Ingredientes</div>
+  <span class="nav-section">Finanzas</span>
+  <div class="nav-item"><span class="nav-dot"></span>Costos</div>
+  <div class="nav-item"><span class="nav-dot"></span>Precios</div>
+  <span class="nav-section">Ajustes</span>
+  <div class="nav-item"><span class="nav-dot"></span>Margenes</div>
+  <div class="nav-item"><span class="nav-dot"></span>Configuracion</div>
+</aside>
+
+<main>
+  <div class="page-header">
+    <div>
+      <div class="page-title">Recetas</div>
+      <div class="page-subtitle">18 recetas activas</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-outline">Exportar</button>
+      <button class="btn">Nueva receta</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Recetas</div>
+      <div class="stat-value">18</div>
+      <div class="stat-sub">activas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Costo promedio</div>
+      <div class="stat-value">$2.40</div>
+      <div class="stat-sub">por receta</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Precio promedio</div>
+      <div class="stat-value">$5.80</div>
+      <div class="stat-sub">de venta</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Margen promedio</div>
+      <div class="stat-value stat-accent">58%</div>
+      <div class="stat-sub">bruto</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active">Todas</div>
+    <div class="tab">Bebidas</div>
+    <div class="tab">Alimentos</div>
+    <div class="tab">Postres</div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-head">
+      <span class="table-head-title">Lista de recetas</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Categoria</th>
+          <th>Ingredientes</th>
+          <th>Costo</th>
+          <th>Precio venta</th>
+          <th>Margen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong style="color:#F1F5F9">Cafe Latte</strong></td>
+          <td><span class="tag">Bebida</span></td>
+          <td>4</td>
+          <td>$1.85</td>
+          <td>$4.50</td>
+          <td class="margin-hi">59%</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#F1F5F9">Cappuccino</strong></td>
+          <td><span class="tag">Bebida</span></td>
+          <td>4</td>
+          <td>$1.90</td>
+          <td>$4.50</td>
+          <td class="margin-hi">58%</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#F1F5F9">Croissant de Mantequilla</strong></td>
+          <td><span class="tag tag-food">Alimento</span></td>
+          <td>6</td>
+          <td>$1.20</td>
+          <td>$3.00</td>
+          <td class="margin-hi">60%</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#F1F5F9">Cheesecake de Frutos Rojos</strong></td>
+          <td><span class="tag tag-dessert">Postre</span></td>
+          <td>9</td>
+          <td>$2.80</td>
+          <td>$6.50</td>
+          <td class="margin-mid">57%</td>
+        </tr>
+        <tr>
+          <td><strong style="color:#F1F5F9">Matcha Latte</strong></td>
+          <td><span class="tag">Bebida</span></td>
+          <td>5</td>
+          <td>$2.40</td>
+          <td>$5.50</td>
+          <td class="margin-mid">56%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+</body>
+</html>

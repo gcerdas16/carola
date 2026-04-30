@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mockups — Cafeteria Carola</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: #F8F8F8; color: #1A1A1A; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 24px; }
+  h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 6px; }
+  p { font-size: 13.5px; color: #888; margin-bottom: 40px; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; max-width: 960px; width: 100%; }
+  a { text-decoration: none; }
+  .card {
+    background: #fff; border: 1px solid #E5E5E5; border-radius: 8px;
+    padding: 28px 20px; text-align: center; transition: all 0.15s; cursor: pointer;
+  }
+  .card:hover { border-color: #111; transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+  .card-num { font-size: 11px; font-weight: 500; color: #BBB; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+  .card-title { font-size: 15px; font-weight: 600; color: #1A1A1A; margin-bottom: 6px; }
+  .card-desc { font-size: 12px; color: #888; line-height: 1.5; }
+  .swatch { width: 100%; height: 6px; border-radius: 3px; margin-bottom: 16px; }
+  .s1 { background: linear-gradient(90deg, #111 50%, #e5e5e5 50%); }
+  .s2 { background: linear-gradient(90deg, #3B2010 50%, #F5F0E8 50%); }
+  .s3 { background: linear-gradient(90deg, #0F1117 50%, #4ECDC4 50%); }
+  .s4 { background: linear-gradient(90deg, #2D4A2A 50%, #F2F5EF 50%); }
+  .s5 { background: linear-gradient(90deg, #1A1A1A 50%, #FAFAFA 50%); }
+</style>
+</head>
+<body>
+  <h1>Selecciona un estilo visual</h1>
+  <p>Abre cada opcion y elige la que mejor represente a Carola</p>
+  <div class="grid">
+    <a href="estilo-1-minimal.html" target="_blank">
+      <div class="card">
+        <div class="swatch s1"></div>
+        <div class="card-num">Estilo 01</div>
+        <div class="card-title">Minimal Blanco</div>
+        <div class="card-desc">Limpio, neutro, tipografia fina. Inspirado en Notion.</div>
+      </div>
+    </a>
+    <a href="estilo-2-warm-coffee.html" target="_blank">
+      <div class="card">
+        <div class="swatch s2"></div>
+        <div class="card-num">Estilo 02</div>
+        <div class="card-title">Warm Coffee</div>
+        <div class="card-desc">Tonos tierra y cafe. Elegante, artesanal, calido.</div>
+      </div>
+    </a>
+    <a href="estilo-3-slate-oscuro.html" target="_blank">
+      <div class="card">
+        <div class="swatch s3"></div>
+        <div class="card-num">Estilo 03</div>
+        <div class="card-title">Slate Oscuro</div>
+        <div class="card-desc">Dark mode con acento menta. Moderno y tecnico.</div>
+      </div>
+    </a>
+    <a href="estilo-4-fresh-verde.html" target="_blank">
+      <div class="card">
+        <div class="swatch s4"></div>
+        <div class="card-num">Estilo 04</div>
+        <div class="card-title">Fresh Verde</div>
+        <div class="card-desc">Verde oliva y crema. Natural, fresco y aireado.</div>
+      </div>
+    </a>
+    <a href="estilo-5-clasico-grafito.html" target="_blank">
+      <div class="card">
+        <div class="swatch s5"></div>
+        <div class="card-num">Estilo 05</div>
+        <div class="card-title">Clasico Grafito</div>
+        <div class="card-desc">Serif + grafito. Atemporal, impreso, refinado.</div>
+      </div>
+    </a>
+  </div>
+</body>
+</html>

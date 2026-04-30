@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estilo 2 — Warm Coffee</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: #F5F0E8; color: #2C1A0E; display: flex; min-height: 100vh; font-size: 14px; }
+
+  /* Sidebar */
+  aside {
+    width: 230px; min-height: 100vh; background: #3B2010;
+    padding: 36px 20px; display: flex; flex-direction: column; gap: 2px; flex-shrink: 0;
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; color: #F5F0E8; margin-bottom: 36px; letter-spacing: 0.01em; }
+  .logo span { display: block; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 300; color: #C9A882; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 2px; }
+  .nav-item {
+    padding: 9px 14px; border-radius: 4px; color: #C9A882; cursor: pointer;
+    font-weight: 400; font-size: 13.5px; transition: all 0.15s;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.07); color: #F5F0E8; }
+  .nav-item.active { background: #6B3F2A; color: #F5F0E8; }
+  .nav-section { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; color: #7A5A45; text-transform: uppercase; margin: 20px 0 6px 14px; }
+
+  /* Main */
+  main { flex: 1; padding: 40px 48px; }
+  .page-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 32px; }
+  .page-title { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; color: #2C1A0E; }
+  .page-subtitle { font-size: 13px; color: #8B6A52; margin-top: 4px; }
+  .btn {
+    padding: 9px 20px; border: none; background: #6B3F2A; color: #F5F0E8;
+    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500;
+    border-radius: 4px; cursor: pointer;
+  }
+  .btn-outline { background: transparent; border: 1px solid #C9A882; color: #6B3F2A; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+  .stat-card { background: #fff; border-radius: 8px; padding: 20px; border: 1px solid #E8DDD0; }
+  .stat-label { font-size: 11px; font-weight: 500; color: #8B6A52; text-transform: uppercase; letter-spacing: 0.07em; }
+  .stat-value { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 600; margin-top: 6px; color: #2C1A0E; }
+  .stat-sub { font-size: 12px; color: #B89880; margin-top: 4px; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid #D4B896; margin-bottom: 24px; }
+  .tab { padding: 10px 18px; font-size: 13px; color: #8B6A52; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tab.active { color: #3B2010; border-bottom-color: #6B3F2A; font-weight: 500; }
+
+  /* Table */
+  .table-wrap { background: #fff; border-radius: 8px; border: 1px solid #E8DDD0; overflow: hidden; }
+  .table-head { padding: 18px 22px; border-bottom: 1px solid #E8DDD0; }
+  .table-head-title { font-family: 'Playfair Display', serif; font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { font-size: 11px; font-weight: 500; color: #8B6A52; text-transform: uppercase; letter-spacing: 0.07em; padding: 12px 22px; text-align: left; border-bottom: 1px solid #EEE6DB; background: #FAF6F0; }
+  tbody tr { border-bottom: 1px solid #F0EAE2; transition: background 0.12s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #FAF6F0; }
+  tbody td { padding: 15px 22px; color: #2C1A0E; }
+  .tag { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; background: #EDE0D0; color: #6B3F2A; }
+  .margin-hi { color: #4A7C59; font-weight: 500; }
+  .margin-mid { color: #8B6A00; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="logo">Carola<span>Cafeteria</span></div>
+  <span class="nav-section">Principal</span>
+  <div class="nav-item active">Resumen</div>
+  <div class="nav-item">Recetas</div>
+  <div class="nav-item">Ingredientes</div>
+  <span class="nav-section">Finanzas</span>
+  <div class="nav-item">Costos</div>
+  <div class="nav-item">Precios</div>
+  <span class="nav-section">Ajustes</span>
+  <div class="nav-item">Margenes</div>
+  <div class="nav-item">Configuracion</div>
+</aside>
+
+<main>
+  <div class="page-header">
+    <div>
+      <div class="page-title">Recetas</div>
+      <div class="page-subtitle">18 recetas activas</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-outline">Exportar</button>
+      <button class="btn">Nueva receta</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Recetas</div>
+      <div class="stat-value">18</div>
+      <div class="stat-sub">activas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Costo promedio</div>
+      <div class="stat-value">$2.40</div>
+      <div class="stat-sub">por receta</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Precio promedio</div>
+      <div class="stat-value">$5.80</div>
+      <div class="stat-sub">de venta</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Margen promedio</div>
+      <div class="stat-value">58%</div>
+      <div class="stat-sub">bruto</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active">Todas</div>
+    <div class="tab">Bebidas</div>
+    <div class="tab">Alimentos</div>
+    <div class="tab">Postres</div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-head">
+      <span class="table-head-title">Lista de recetas</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Categoria</th>
+          <th>Ingredientes</th>
+          <th>Costo</th>
+          <th>Precio venta</th>
+          <th>Margen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cafe Latte</strong></td>
+          <td><span class="tag">Bebida</span></td>
+          <td>4</td>
+          <td>$1.85</td>
+          <td>$4.50</td>
+          <td class="margin-hi">59%</td>
+        </tr>
+        <tr>
+          <td><strong>Cappuccino</strong></td>
+          <td><span class="tag">Bebida</span></td>
+          <td>4</td>
+          <td>$1.90</td>
+          <td>$4.50</td>
+          <td class="margin-hi">58%</td>
+        </tr>
+        <tr>
+          <td><strong>Croissant de Mantequilla</strong></td>
+          <td><span class="tag">Alimento</span></td>
+          <td>6</td>
+          <td>$1.20</td>
+          <td>$3.00</td>
+          <td class="margin-hi">60%</td>
+        </tr>
+        <tr>
+          <td><strong>Cheesecake de Frutos Rojos</strong></td>
+          <td><span class="tag">Postre</span></td>
+          <td>9</td>
+          <td>$2.80</td>
+          <td>$6.50</td>
+          <td class="margin-mid">57%</td>
+        </tr>
+        <tr>
+          <td><strong>Matcha Latte</strong></td>
+          <td><span class="tag">Bebida</span></td>
+          <td>5</td>
+          <td>$2.40</td>
+          <td>$5.50</td>
+          <td class="margin-mid">56%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+</body>
+</html>

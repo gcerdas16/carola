@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Ingrediente {
+  id             Int                  @id @default(autoincrement())
+  nombre         String
+  unidad         String
+  costoPorUnidad Float
+  creadoEn       DateTime             @default(now())
+  actualizadoEn  DateTime             @updatedAt
+  recetas        RecetaIngrediente[]
+}
+
+model Receta {
+  id            Int                  @id @default(autoincrement())
+  nombre        String
+  categoria     String
+  descripcion   String?
+  margen        Float                @default(0.60)
+  activa        Boolean              @default(true)
+  creadoEn      DateTime             @default(now())
+  actualizadoEn DateTime             @updatedAt
+  ingredientes  RecetaIngrediente[]
+}
+
+model RecetaIngrediente {
+  id            Int         @id @default(autoincrement())
+  recetaId      Int
+  ingredienteId Int
+  cantidad      Float
+  receta        Receta      @relation(fields: [recetaId], references: [id], onDelete: Cascade)
+  ingrediente   Ingrediente @relation(fields: [ingredienteId], references: [id])
+
+  @@unique([recetaId, ingredienteId])
+}

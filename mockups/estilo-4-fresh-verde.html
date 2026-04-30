@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estilo 4 — Fresh Verde</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: #F2F5EF; color: #1C2B1A; display: flex; min-height: 100vh; font-size: 14px; }
+
+  /* Sidebar */
+  aside {
+    width: 224px; min-height: 100vh; background: #fff;
+    padding: 32px 16px; display: flex; flex-direction: column; gap: 2px; flex-shrink: 0;
+    border-right: 1px solid #DDE8D8;
+  }
+  .logo { font-size: 18px; font-weight: 600; color: #2D4A2A; margin-bottom: 32px; letter-spacing: -0.01em; }
+  .logo span { display: block; font-size: 11px; font-weight: 400; color: #7A9E76; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
+  .nav-item {
+    padding: 9px 12px; border-radius: 6px; color: #6B8A67; cursor: pointer;
+    font-weight: 400; font-size: 13.5px; transition: all 0.12s;
+  }
+  .nav-item:hover { background: #EEF4EC; color: #2D4A2A; }
+  .nav-item.active { background: #2D4A2A; color: #fff; }
+  .nav-section { font-size: 10px; font-weight: 500; letter-spacing: 0.09em; color: #B5CAB2; text-transform: uppercase; margin: 20px 0 6px 12px; }
+
+  /* Main */
+  main { flex: 1; padding: 40px 48px; }
+  .page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+  .page-title { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; color: #1C2B1A; }
+  .page-subtitle { font-size: 13px; color: #7A9E76; margin-top: 2px; }
+  .btn {
+    padding: 8px 18px; border: none; background: #3D6B38; color: #fff;
+    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500;
+    border-radius: 6px; cursor: pointer;
+  }
+  .btn-outline { background: transparent; border: 1px solid #B5CAB2; color: #4D6B4A; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+  .stat-card { background: #fff; border-radius: 8px; padding: 20px; border: 1px solid #DDE8D8; }
+  .stat-label { font-size: 11px; font-weight: 500; color: #7A9E76; text-transform: uppercase; letter-spacing: 0.07em; }
+  .stat-value { font-size: 26px; font-weight: 600; margin-top: 6px; color: #1C2B1A; letter-spacing: -0.02em; }
+  .stat-sub { font-size: 12px; color: #A8C4A4; margin-top: 4px; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid #DDE8D8; margin-bottom: 24px; }
+  .tab { padding: 10px 16px; font-size: 13px; color: #7A9E76; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tab.active { color: #2D4A2A; border-bottom-color: #3D6B38; font-weight: 500; }
+
+  /* Table */
+  .table-wrap { background: #fff; border-radius: 8px; border: 1px solid #DDE8D8; overflow: hidden; }
+  .table-head { padding: 16px 20px; border-bottom: 1px solid #DDE8D8; }
+  .table-head-title { font-size: 14px; font-weight: 500; color: #2D4A2A; }
+  table { width: 100%; border-collapse: collapse; }
+  thead th { font-size: 11px; font-weight: 500; color: #7A9E76; text-transform: uppercase; letter-spacing: 0.07em; padding: 12px 20px; text-align: left; border-bottom: 1px solid #EEF4EC; background: #F7FAF5; }
+  tbody tr { border-bottom: 1px solid #F0F5EE; transition: background 0.1s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #F7FAF5; }
+  tbody td { padding: 14px 20px; color: #2C3B2A; }
+  .tag { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; background: #DDE8D8; color: #3D6B38; }
+  .tag-food { background: #E8E4D8; color: #6B5A2A; }
+  .tag-dessert { background: #E8D8D8; color: #6B2A2A; }
+  .margin-hi { color: #2E6B2A; font-weight: 500; }
+  .margin-mid { color: #8B7000; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="logo">Carola<span>Cafeteria</span></div>
+  <span class="nav-section">Principal</span>
+  <div class="nav-item active">Resumen</div>
+  <div class="nav-item">Recetas</div>
+  <div class="nav-item">Ingredientes</div>
+  <span class="nav-section">Finanzas</span>
+  <div class="nav-item">Costos</div>
+  <div class="nav-item">Precios</div>
+  <span class="nav-section">Ajustes</span>
+  <div class="nav-item">Margenes</div>
+  <div class="nav-item">Configuracion</div>
+</aside>
+
+<main>
+  <div class="page-header">
+    <div>
+      <div class="page-title">Recetas</div>
+      <div class="page-subtitle">18 recetas activas</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-outline">Exportar</button>
+      <button class="btn">Nueva receta</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">Recetas</div>
+      <div class="stat-value">18</div>
+      <div class="stat-sub">activas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Costo promedio</div>
+      <div class="stat-value">$2.40</div>
+      <div class="stat-sub">por receta</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Precio promedio</div>
+      <div class="stat-value">$5.80</div>
+      <div class="stat-sub">de venta</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Margen promedio</div>
+      <div class="stat-value">58%</div>
+      <div class="stat-sub">bruto</div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active">Todas</div>
+    <div class="tab">Bebidas</div>
+    <div class="tab">Alimentos</div>
+    <div class="tab">Postres</div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-head">
+      <span class="table-head-title">Lista de recetas</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Categoria</th>
+          <th>Ingredientes</th>
+          <th>Costo</th>
+          <th>Precio venta</th>
+          <th>Margen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cafe Latte</strong></td>
+          <td><span class="tag">Bebida</span></td>
+          <td>4</td>
+          <td>$1.85</td>
+          <td>$4.50</td>
+          <td class="margin-hi">59%</td>
+        </tr>
+        <tr>
+          <td><strong>Cappuccino</strong></td>
+          <td><span class="tag">Bebida</span></td>
+          <td>4</td>
+          <td>$1.90</td>
+          <td>$4.50</td>
+          <td class="margin-hi">58%</td>
+        </tr>
+        <tr>
+          <td><strong>Croissant de Mantequilla</strong></td>
+          <td><span class="tag tag-food">Alimento</span></td>
+          <td>6</td>
+          <td>$1.20</td>
+          <td>$3.00</td>
+          <td class="margin-hi">60%</td>
+        </tr>
+        <tr>
+          <td><strong>Cheesecake de Frutos Rojos</strong></td>
+          <td><span class="tag tag-dessert">Postre</span></td>
+          <td>9</td>
+          <td>$2.80</td>
+          <td>$6.50</td>
+          <td class="margin-mid">57%</td>
+        </tr>
+        <tr>
+          <td><strong>Matcha Latte</strong></td>
+          <td><span class="tag">Bebida</span></td>
+          <td>5</td>
+          <td>$2.40</td>
+          <td>$5.50</td>
+          <td class="margin-mid">56%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+</body>
+</html>
